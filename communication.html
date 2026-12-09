@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Communication — Candice Astruc</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@200;300;400&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="communication.css">
+</head>
+<body>
+
+    <header class="haut">
+        <a class="retour" href="index.html#projets">← Retour à la boîte</a>
+        <p class="nom">Candice Astruc</p>
+    </header>
+
+    <main class="com">
+
+        <!-- Petite annotation écrite à la main, au-dessus de l'éventail -->
+        <img class="annotation" src="sources/vignette-encre.png" alt="Clique sur une vignette !">
+
+        <!-- ===== La pile de posts (à gauche) =====
+             data-carrousel = nom du dossier dans sources/com/
+             data-slides    = nombre d'images dans ce dossier -->
+        <section class="pile-zone">
+            <div class="pile" id="pile">
+                <img class="post" src="sources/com/lieux/01.jpg"       data-carrousel="lieux"       data-slides="4" alt="Un aperçu des prochains lieux">
+                <img class="post" src="sources/com/details/01.jpg"     data-carrousel="details"     data-slides="8" alt="Les petits détails qui font la différence">
+                <img class="post" src="sources/com/etymologie/01.jpg"  data-carrousel="etymologie"  data-slides="2" alt="L'étymologie de ResetClub">
+                <img class="post" src="sources/com/bain-sonore/01.jpg" data-carrousel="bain-sonore" data-slides="6" alt="Les bénéfices du bain sonore">
+            </div>
+            <p class="pile__aide">glisse pour passer · clique pour voir le carrousel</p>
+        </section>
+
+        <!-- ===== Le texte (à droite) ===== -->
+        <section class="texte">
+            <p class="texte__surtitre">Communication</p>
+            <h1 class="texte__titre">
+                <img src="sources/resetclub-encre.png" alt="ResetClub">
+            </h1>
+
+            <p>Durant mon alternance chez ResetClub, une agence de voyage qui propose des retraites bien-être en France et à l'étranger, j'ai réalisé ces posts, publiés sur Instagram et TikTok.</p>
+
+            <p class="texte__outils">Photoshop · Illustrator · Canva</p>
+        </section>
+
+    </main>
+
+    <!-- ===== Pop-up : le carrousel complet ===== -->
+    <div class="popup" id="popup" aria-hidden="true">
+        <button class="popup__fermer" id="fermer" aria-label="Fermer">×</button>
+
+        <div class="popup__contenu">
+            <button class="popup__fleche" id="slide-prec" aria-label="Slide précédente">
+                <img src="sources/fleche-gauche.png" alt="">
+            </button>
+
+            <img class="popup__slide" id="slide" src="" alt="">
+
+            <button class="popup__fleche" id="slide-suiv" aria-label="Slide suivante">
+                <img src="sources/fleche-droite.png" alt="">
+            </button>
+        </div>
+
+        <div class="popup__points" id="points"></div>
+    </div>
+
+    <script src="communication.js"></script>
+</body>
+</html>

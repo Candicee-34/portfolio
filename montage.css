@@ -1,0 +1,192 @@
+/* ===== Réglages de base ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #fff;
+    color: #8e4f5a;
+    font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+}
+
+/* ===== Haut de page ===== */
+.haut {
+    display: flex;
+    justify-content: space-between;
+    padding: 2rem 2.5rem 0;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    font-size: clamp(0.8rem, 1.05vw, 1rem);
+}
+
+.retour { color: inherit; text-decoration: none; transition: opacity 0.2s; }
+.retour:hover { opacity: 0.6; }
+
+/* ===== Mise en page ===== */
+.montage {
+    min-height: calc(100vh - 5rem);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1rem 0 2rem;
+    gap: 1.6rem;
+}
+
+/* ===== Texte en haut ===== */
+.intro {
+    text-align: center;
+    max-width: 520px;
+    padding: 0 1rem;
+}
+
+/* Le titre et le texte s'effacent puis réapparaissent quand on change d'univers */
+#intro-titre,
+#intro-texte {
+    transition: opacity 0.35s ease;
+}
+
+.intro--change #intro-titre,
+.intro--change #intro-texte {
+    opacity: 0;
+}
+
+.intro__surtitre,
+.outils {
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 0.04em;
+    color: #b9a3a7;
+}
+
+.intro__titre {
+    /* hauteur réservée = celle du titre le plus haut ("immersifs"),
+       pour que rien ne saute quand le titre change */
+    width: clamp(200px, 17vw, 280px);
+    aspect-ratio: 1866 / 524;
+    margin: 0.5rem auto 0.6rem;
+    display: flex;
+    align-items: center;
+}
+
+/* Le titre écrit à la main */
+.intro__titre img {
+    display: block;
+    width: 100%;
+    height: auto;
+    transform: rotate(-3deg);
+}
+
+.intro__texte {
+    font-size: clamp(0.95rem, 1.15vw, 1.1rem);
+    line-height: 1.45;
+    min-height: calc(1.45em * 2);       /* toujours 2 lignes réservées */
+}
+
+/* ===== Le défilé de reels ===== */
+.defile {
+    --largeur: min(19vw, 32vh, 300px);   /* largeur du reel du centre */
+    width: 100%;
+    overflow: hidden;
+}
+
+.piste {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--largeur) * 0.12);
+    transition: transform 0.6s cubic-bezier(.4, .1, .2, 1);
+    will-change: transform;
+}
+
+.reel {
+    flex: 0 0 var(--largeur);
+    aspect-ratio: 9 / 16;
+    border-radius: 22px;
+    overflow: hidden;
+    cursor: pointer;
+    transform: scale(0.78);              /* les voisins sont plus petits */
+    opacity: 0.55;
+    transition: transform 0.6s cubic-bezier(.4, .1, .2, 1), opacity 0.6s;
+    box-shadow: 0 12px 34px rgba(60, 40, 45, 0.18);
+}
+
+.reel video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Le reel du centre : grand, net, et il joue */
+.reel--actif {
+    transform: scale(1);
+    opacity: 1;
+    cursor: default;
+}
+
+/* ===== Navigation ===== */
+.nav {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 1.6rem;
+}
+
+.nav__btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.4rem;
+    transition: transform 0.2s, opacity 0.2s;
+}
+
+.nav__btn img { display: block; height: 24px; width: auto; }
+#precedent:hover { transform: translateX(-4px); }
+#suivant:hover   { transform: translateX(4px); }
+.nav__btn:disabled { opacity: 0.2; cursor: default; transform: none; }
+
+.nav__points { display: flex; gap: 0.5rem; }
+
+.nav__points span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #e3cfd2;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.nav__points span.actif { background: #8e4f5a; }
+
+/* bouton du son, discret à droite des flèches */
+.nav__son {
+    position: absolute;
+    left: calc(100% + 1.6rem);
+    white-space: nowrap;
+    background: none;
+    border: 1px solid #e3cfd2;
+    border-radius: 999px;
+    padding: 0.25rem 0.8rem;
+    font-family: inherit;
+    font-weight: 300;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #8e4f5a;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.nav__son:hover { background: #fbf3f4; }
+
+/* ===== Sur téléphone ===== */
+@media (max-width: 800px) {
+    .haut { padding: 1.5rem 1rem 0; font-size: 0.75rem; }
+    .defile { --largeur: 58vw; }
+    .intro__texte { min-height: calc(1.45em * 3); }   /* 3 lignes sur téléphone */
+    .nav__son { position: static; }
+}

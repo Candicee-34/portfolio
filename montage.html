@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Montage vidéo — Candice Astruc</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@200;300;400&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="montage.css">
+</head>
+<body>
+
+    <header class="haut">
+        <a class="retour" href="index.html#projets">← Retour à la boîte</a>
+        <p class="nom">Candice Astruc</p>
+    </header>
+
+    <main class="montage">
+
+        <!-- ===== Texte en haut ===== -->
+        <section class="intro" id="intro">
+            <p class="intro__surtitre">Montage vidéo</p>
+            <h1 class="intro__titre">
+                <img id="intro-titre" src="sources/reels-encre.png" alt="Reels culinaires">
+            </h1>
+            <p class="intro__texte" id="intro-texte">Vidéos que j'ai montées pour la créatrice de contenu @valin_food, pendant mon alternance en 2026.</p>
+        </section>
+
+        <!-- ===== Le défilé de reels =====
+             Pour ajouter un reel : copie un bloc <div class="reel">,
+             change le nom de la vidéo et de l'image,
+             et mets data-groupe="culinaires", "immersifs" ou "interviews" -->
+        <section class="defile">
+            <div class="piste" id="piste">
+                <div class="reel" data-groupe="culinaires"><video src="sources/montage/reel01.mp4" poster="sources/montage/reel01.jpg" muted loop playsinline preload="metadata"></video></div>
+                <div class="reel" data-groupe="culinaires"><video src="sources/montage/reel02.mp4" poster="sources/montage/reel02.jpg" muted loop playsinline preload="metadata"></video></div>
+                <div class="reel" data-groupe="culinaires"><video src="sources/montage/reel03.mp4" poster="sources/montage/reel03.jpg" muted loop playsinline preload="metadata"></video></div>
+                <div class="reel" data-groupe="culinaires"><video src="sources/montage/reel04.mp4" poster="sources/montage/reel04.jpg" muted loop playsinline preload="metadata"></video></div>
+                <div class="reel" data-groupe="immersifs"><video src="sources/montage/reel05.mp4" poster="sources/montage/reel05.jpg" muted loop playsinline preload="metadata"></video></div>
+                <div class="reel" data-groupe="immersifs"><video src="sources/montage/reel06.mp4" poster="sources/montage/reel06.jpg" muted loop playsinline preload="metadata"></video></div>
+                <div class="reel" data-groupe="immersifs"><video src="sources/montage/reel07.mp4" poster="sources/montage/reel07.jpg" muted loop playsinline preload="metadata"></video></div>
+                <div class="reel" data-groupe="immersifs"><video src="sources/montage/reel08.mp4" poster="sources/montage/reel08.jpg" muted loop playsinline preload="metadata"></video></div>
+                <div class="reel" data-groupe="interviews"><video src="sources/montage/reel09.mp4" poster="sources/montage/reel09.jpg" muted loop playsinline preload="metadata"></video></div>
+                <div class="reel" data-groupe="interviews"><video src="sources/montage/reel10.mp4" poster="sources/montage/reel10.jpg" muted loop playsinline preload="metadata"></video></div>
+            </div>
+        </section>
+
+        <!-- ===== Navigation ===== -->
+        <div class="nav">
+            <button class="nav__btn" id="precedent" aria-label="Reel précédent">
+                <img src="sources/fleche-gauche.png" alt="">
+            </button>
+            <div class="nav__points" id="points"></div>
+            <button class="nav__btn" id="suivant" aria-label="Reel suivant">
+                <img src="sources/fleche-droite.png" alt="">
+            </button>
+            <button class="nav__son" id="son" aria-label="Activer le son">son : off</button>
+        </div>
+
+        <p class="outils">Premiere Pro · CapCut</p>
+
+    </main>
+
+    <script src="montage.js"></script>
+</body>
+</html>

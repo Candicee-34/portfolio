@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Productions personnelles — Candice Astruc</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@200;300;400&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="perso.css">
+</head>
+<body>
+
+    <!-- Haut de page : retour + nom -->
+    <header class="haut">
+        <a class="retour" href="index.html#projets">← Retour à la boîte</a>
+        <p class="nom">Candice Astruc</p>
+    </header>
+
+    <main class="perso">
+
+        <!-- ===== Le carnet (à gauche) ===== -->
+        <section class="carnet-zone">
+            <div class="carnet" id="carnet">
+                <img class="carnet__page" id="page-actuelle" src="sources/carnet/p01.webp" alt="Double page du carnet de voyage">
+            </div>
+
+            <!-- Navigation : tes flèches dessinées -->
+            <div class="nav">
+                <button class="nav__btn" id="precedent" aria-label="Page précédente">
+                    <img src="sources/fleche-gauche.png" alt="">
+                </button>
+                <p class="nav__compteur" id="compteur">01 / 12</p>
+                <button class="nav__btn" id="suivant" aria-label="Page suivante">
+                    <img src="sources/fleche-droite.png" alt="">
+                </button>
+            </div>
+        </section>
+
+        <!-- ===== Le texte (à droite) ===== -->
+        <section class="texte">
+            <p class="texte__surtitre">Productions personnelles</p>
+            <h1 class="texte__titre">
+                <img src="sources/titre-carnet-encre.png" alt="Carnet de voyage">
+            </h1>
+
+            <p>Depuis toujours, je tiens des carnets. J'y colle tout ce que je trouve d'intéressant : tickets, fleurs séchées, cartes, photos d'identité, emballages… et j'y écris beaucoup, parce que l'écriture est une vraie passion.</p>
+
+            <p>Ce carnet de voyage est celui que je préfère. Il mêle dessins à l'aquarelle, collages et récits de mes journées, de la Thaïlande à l'Islande, jusqu'à Montréal.</p>
+
+            <p class="texte__note">Les passages les plus personnels sont volontairement floutés.</p>
+        </section>
+
+    </main>
+
+    <script src="perso.js"></script>
+</body>
+</html>

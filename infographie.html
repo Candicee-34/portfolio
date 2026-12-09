@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infographie — Candice Astruc</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@200;300;400&display=swap" rel="stylesheet">
+
+    <!-- Même style que la page Ateliers (dossiers, pop-up…), plus quelques ajouts -->
+    <link rel="stylesheet" href="ateliers.css">
+    <link rel="stylesheet" href="infographie.css">
+</head>
+<body>
+
+    <header class="haut">
+        <a class="retour" href="index.html#projets">← Retour à la boîte</a>
+        <p class="nom">Candice Astruc</p>
+    </header>
+
+    <main class="ateliers">
+
+        <!-- Petite annotation écrite à la main, en haut à gauche -->
+        <img class="annotation" src="sources/vignette-encre.png" alt="Clique sur une vignette !">
+
+        <!-- ===== Introduction ===== -->
+        <section class="intro">
+            <p class="intro__surtitre">Infographie</p>
+            <h1 class="intro__titre">
+                <img src="sources/creations-encre.png" alt="Créations">
+            </h1>
+            <p class="intro__texte">Mes réalisations graphiques : des supports conçus pour de vrais événements, et des projets réalisés pendant ma formation.</p>
+        </section>
+
+        <!-- ===== Les dossiers =====
+             data-projet = nom du dossier dans sources/infographie/
+             (la liste des images est dans infographie.js) -->
+        <section class="dossiers">
+
+            <button class="dossier dossier--1 dossier--double" data-projet="supports-resetclub">
+                <img class="dossier__doc dossier__doc--a" src="sources/infographie/supports-resetclub/01.jpg" alt="Support d'atelier : lettre à la moi de 2026">
+                <img class="dossier__doc dossier__doc--b" src="sources/infographie/supports-resetclub/02.jpg" alt="Programme du séjour, jour 1">
+                <span class="dossier__face">
+                    <span class="dossier__onglet">ResetClub</span>
+                    <span class="dossier__titre">Supports de retraites</span>
+                    <span class="dossier__texte">Pour chaque retraite ResetClub, je conçois les supports imprimés des ateliers et le programme des journées du séjour.</span>
+                    <span class="dossier__outils">Illustrator</span>
+                </span>
+            </button>
+
+
+            <button class="dossier dossier--2 dossier--double" data-projet="packaging-vitavie">
+                <img class="dossier__doc dossier__doc--a" src="sources/infographie/packaging-vitavie/05.jpg" alt="Packaging Vita Vie, face Journée">
+                <img class="dossier__doc dossier__doc--b" src="sources/infographie/packaging-vitavie/soiree.jpg" alt="Packaging Vita Vie, face Soirée">
+                <span class="dossier__face">
+                    <span class="dossier__onglet">Projet d'école</span>
+                    <span class="dossier__titre">Packaging Vita Vie</span>
+                    <span class="dossier__texte">Projet de culture artistique en deuxième année de BUT MMI, pour apprendre à concevoir un produit du début jusqu'à la fin. </span>
+                </span>
+            </button>
+
+
+            <button class="dossier dossier--3 dossier--double" data-projet="affiche-paella">
+                <img class="dossier__doc dossier__doc--seul" src="sources/infographie/affiche-paella/apres.jpg" alt="Affiche Fête de la Paëlla, version revisitée">
+                <span class="dossier__face">
+                    <span class="dossier__onglet">Projet d'école</span>
+                    <span class="dossier__titre">Affiche revisitée</span>
+                    <span class="dossier__texte">Exercice : reprendre une affiche existante, celle d'une soirée paëlla et la redessiner entièrement dans une version plus harmonieuse et illustrée.</span>
+                    <span class="dossier__outils">Illustrator</span>
+                </span>
+            </button>
+
+
+            <button class="dossier dossier--4 dossier--double" data-projet="maison-muse">
+                <img class="dossier__doc dossier__doc--a" src="sources/infographie/maison-muse/01.jpg" alt="Maison Muse, création de mon site e-commerce">
+                <img class="dossier__doc dossier__doc--b" src="sources/infographie/maison-muse/09.jpg" alt="Maison Muse, logo et charte graphique">
+                <span class="dossier__face">
+                    <span class="dossier__onglet">Projet d'école</span>
+                    <span class="dossier__titre">Identité Maison Muse</span>
+                    <span class="dossier__texte">Création de l'identité visuelle d'un site e-commerce de bijoux. </span>
+                </span>
+            </button>
+
+        </section>
+
+    </main>
+
+    <!-- ===== Pop-up : le carrousel du projet ===== -->
+    <div class="popup" id="popup" aria-hidden="true">
+        <button class="popup__fermer" id="fermer" aria-label="Fermer">×</button>
+        <p class="popup__titre" id="popup-titre"></p>
+
+        <div class="popup__contenu">
+            <button class="popup__fleche" id="slide-prec" aria-label="Précédent">
+                <img src="sources/fleche-gauche.png" alt="">
+            </button>
+            <div class="popup__media" id="media"></div>
+            <button class="popup__fleche" id="slide-suiv" aria-label="Suivant">
+                <img src="sources/fleche-droite.png" alt="">
+            </button>
+        </div>
+
+        <div class="popup__points" id="points"></div>
+    </div>
+
+    <script src="infographie.js"></script>
+</body>
+</html>

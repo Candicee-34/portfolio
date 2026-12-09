@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web — Candice Astruc</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@200;300;400&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="web.css">
+</head>
+<body>
+
+    <header class="haut">
+        <a class="retour" href="index.html#projets">← Retour à la boîte</a>
+        <p class="nom">Candice Astruc</p>
+    </header>
+
+    <main>
+
+        <!-- ===== Projet 1 : MMI Quest (vidéo à gauche, texte à droite) =====
+             Pour ajouter un projet : copie toute la <section>.
+             Ajoute la classe "projet--inverse" pour mettre la vidéo à droite. -->
+        <section class="projet">
+
+            <div class="projet__video">
+                <iframe
+                    src="https://www.youtube-nocookie.com/embed/EsUrJQcaAIM?rel=0&modestbranding=1"
+                    title="MMI Quest — teaser du jeu"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen
+                    loading="lazy">
+                </iframe>
+            </div>
+
+            <div class="projet__texte">
+                <p class="projet__surtitre">Web · Jeu vidéo</p>
+
+                <h1 class="projet__titre"><img src="sources/mmi-quest-encre.png" alt="MMI Quest"></h1>
+
+                <p>Un jeu 2D rétro réalisé en binôme avec Kenza Digonal, lors d'une semaine de projet en BUT MMI. Le joueur y découvre les différents pôles de la formation (design, développement, audiovisuel…) à travers un univers scénarisé.</p>
+
+                <p>De mon côté, je me suis concentrée sur la création des assets, la cohérence graphique de l'ensemble et la conception de la map.</p>
+
+                <p class="projet__outils">Phaser · JavaScript</p>
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

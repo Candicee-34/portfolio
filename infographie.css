@@ -1,0 +1,99 @@
+/* =========================================================
+   Ajouts propres à la page Infographie
+   (le reste du style vient de ateliers.css)
+   ========================================================= */
+
+/* Titre en texte, en attendant ton titre écrit à la main */
+.intro__titre--texte {
+    font-weight: 200;
+    font-size: clamp(1.8rem, 2.6vw, 2.6rem);
+}
+
+/* Les dossiers sont centrés, même quand il n'y en a qu'un ou deux */
+.dossiers {
+    grid-template-columns: repeat(auto-fit, minmax(240px, 300px));
+    justify-content: center;
+}
+
+/* Couleur du 4e dossier (on recommence l'alternance) */
+.dossier--4 { --couleur: #f3dfdf; }
+
+/* ---- Dossier avec deux documents qui dépassent ---- */
+.dossier--double {
+    padding-top: 42%;                 /* hauteur des documents qui dépassent du dossier */
+}
+
+.dossier__doc {
+    position: absolute;
+    top: 0;
+    width: 46%;
+    height: auto;
+    border-radius: 3px;
+    box-shadow: 0 6px 16px rgba(60, 40, 45, 0.2);
+    transition: transform 0.4s cubic-bezier(.3, .1, .2, 1.3);
+    z-index: 1;
+}
+
+.dossier__doc--a { left: 8%;  transform: rotate(-6deg); }
+.dossier__doc--b { left: 44%; top: 4%; transform: rotate(5deg); }
+
+/* Au survol, les deux documents sortent du dossier en s'écartant */
+.dossier--double:hover .dossier__doc--a { transform: translate(-8px, -24px) rotate(-9deg); }
+.dossier--double:hover .dossier__doc--b { transform: translate(8px, -30px) rotate(8deg); }
+
+/* Logiciels, discrets en bas du dossier */
+.dossier__outils {
+    margin-top: auto;
+    padding-top: 0.6rem;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #b9a3a7;
+}
+
+/* ---- Dossier avec un seul document (centré) ---- */
+.dossier__doc--seul { left: 27%; width: 46%; transform: rotate(-3deg); }
+.dossier--double:hover .dossier__doc--seul { transform: translateY(-26px) rotate(-1deg); }
+
+/* ---- Pop-up « avant / après » : les deux affiches côte à côte ---- */
+.comparaison {
+    display: flex;
+    align-items: flex-start;
+    gap: 3vw;
+}
+
+.comparaison figure {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.comparaison figcaption {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #8e4f5a;
+}
+
+.comparaison figure { flex: 1 1 0; min-width: 0; }   /* les deux colonnes font la même largeur */
+
+.popup__media .comparaison img {
+    width: 100%;                      /* les deux affiches à la même taille */
+    height: auto;
+    max-width: min(36vw, calc(68vh * 0.707));
+    max-height: none;
+}
+
+/* quand il n'y a qu'une seule « slide », on cache les flèches et les points */
+.popup--seul .popup__fleche { display: none; }
+.popup--seul .popup__points { visibility: hidden; }
+
+@media (max-width: 800px) {
+    .comparaison { gap: 0.8rem; }
+    .popup__media .comparaison img { max-width: 44vw; }
+}
+
+/* ---- Documents en format paysage (Maison Muse) : un peu plus grands ---- */
+.dossier--4 .dossier__doc--a { width: 56%; left: 4%;  top: 10%; }
+.dossier--4 .dossier__doc--b { width: 56%; left: 40%; top: 16%; }

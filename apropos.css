@@ -1,0 +1,100 @@
+/* =========================================================
+   PARTIE À PROPOS
+   ========================================================= */
+.apropos {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;       /* carnet à gauche, texte à droite */
+    align-items: center;
+    gap: 6vw;
+    padding: 4rem 8vw;
+    background: #f9eeee;                  /* rose pâle léger */
+}
+
+/* ---- Le carnet ---- */
+.apropos__carnet {
+    position: relative;
+    justify-self: center;
+    width: clamp(230px, 24vw, 370px);
+    transform: rotate(-3deg);             /* posé un peu de travers */
+}
+
+.apropos__couverture {
+    display: block;
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(6px 14px 18px rgba(60, 40, 45, 0.28));
+}
+
+/* ---- La photo, au centre de la couverture ---- */
+.apropos__photo {
+    position: absolute;
+    left: 43%;                            /* centrée à gauche de l'élastique */
+    top: 46%;
+    width: 54%;
+    transform: translate(-50%, -50%) rotate(4deg);
+}
+
+.apropos__photo > img:first-child {
+    display: block;
+    width: 100%;
+    height: auto;
+    box-shadow: 2px 4px 8px rgba(0, 0, 0, 0.4);
+}
+
+/* ---- Le scotch, collé sur le haut de la photo ---- */
+.apropos__scotch {
+    position: absolute;
+    left: 50%;
+    top: -11%;
+    width: 60%;
+    height: auto;
+    transform: translateX(-50%) rotate(-5deg);
+    opacity: 0.92;                        /* un peu transparent, comme du vrai scotch */
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.18));
+}
+
+/* ---- Le texte ---- */
+.apropos__texte {
+    max-width: 440px;
+    font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+    font-weight: 300;
+    font-size: clamp(1rem, 1.25vw, 1.2rem);
+    line-height: 1.5;
+    color: #8e4f5a;
+}
+
+.apropos__texte p + p { margin-top: 1rem; }
+
+.apropos__surtitre {
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 0.04em;
+    color: #a8727c;                       /* un peu plus foncé pour rester lisible sur le rose */
+}
+
+.apropos__titre {
+    font-weight: 200;
+    font-size: clamp(2.2rem, 3.4vw, 3.4rem);
+    text-transform: uppercase;
+    margin: 0.3rem 0 1.4rem;
+}
+
+/* le titre écrit à la main */
+.apropos__titre img {
+    display: block;
+    width: clamp(220px, 26vw, 400px);
+    height: auto;
+    margin-left: -0.6rem;             /* la boucle du q dépasse un peu à gauche */
+}
+
+/* ---- Sur téléphone : le carnet au-dessus, le texte en dessous ---- */
+@media (max-width: 800px) {
+    .apropos {
+        grid-template-columns: 1fr;
+        padding: 4rem 1.2rem 3rem;
+        gap: 3rem;
+    }
+
+    .apropos__carnet { width: 62vw; }
+}

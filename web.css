@@ -1,0 +1,124 @@
+/* ===== Réglages de base ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #fff;
+    color: #8e4f5a;
+    font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+    font-weight: 300;
+}
+
+/* ===== Haut de page ===== */
+.haut {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    padding: 2rem 2.5rem 0;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    font-size: clamp(0.8rem, 1.05vw, 1rem);
+}
+
+.retour { color: inherit; text-decoration: none; transition: opacity 0.2s; }
+.retour:hover { opacity: 0.6; }
+
+/* ===== Une section = un projet, sur toute la hauteur de l'écran ===== */
+.projet {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;      /* vidéo à gauche, texte à droite */
+    align-items: center;
+    gap: 5vw;
+    padding: 6rem 8vw 3rem 6vw;
+}
+
+/* Version inversée pour les projets suivants : texte à gauche, vidéo à droite */
+.projet--inverse {
+    grid-template-columns: 1fr 1.4fr;
+    padding: 6rem 6vw 3rem 8vw;
+}
+
+.projet--inverse .projet__video { order: 2; }
+.projet--inverse .projet__texte { order: 1; justify-self: end; }
+
+/* ---- La vidéo, posée comme une photo un peu de travers ---- */
+.projet__video {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #f3dfdf;                   /* rose pâle pendant le chargement */
+    box-shadow: 0 18px 44px rgba(60, 40, 45, 0.2);
+    transform: rotate(-1.5deg);
+    transition: transform 0.4s ease;
+}
+
+.projet__video:hover {
+    transform: rotate(0deg);
+}
+
+.projet__video iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+/* ---- Le texte ---- */
+.projet__texte {
+    max-width: 440px;
+    font-size: clamp(1rem, 1.25vw, 1.2rem);
+    line-height: 1.5;
+}
+
+.projet__texte p + p { margin-top: 1rem; }
+
+.projet__surtitre,
+.projet__outils {
+    text-transform: uppercase;
+    font-size: 0.8rem !important;
+    letter-spacing: 0.04em;
+    color: #b9a3a7;
+}
+
+.projet__titre {
+    font-weight: 200;
+    font-size: clamp(2.2rem, 3.4vw, 3.4rem);
+    text-transform: uppercase;
+    margin: 0.3rem 0 1.4rem;
+}
+
+/* Quand tu mettras ton titre écrit à la main */
+.projet__titre img {
+    display: block;
+    width: clamp(220px, 20vw, 330px);
+    height: auto;
+    transform: rotate(-3deg);
+}
+
+.projet__outils { margin-top: 1.8rem !important; }
+
+/* ===== Sur téléphone : la vidéo au-dessus, le texte en dessous ===== */
+@media (max-width: 800px) {
+    .haut { padding: 1.5rem 1rem 0; font-size: 0.75rem; }
+
+    .projet,
+    .projet--inverse {
+        grid-template-columns: 1fr;
+        min-height: auto;
+        padding: 5rem 1.2rem 2.5rem;
+        gap: 2rem;
+    }
+
+    .projet--inverse .projet__video { order: 0; }
+    .projet--inverse .projet__texte { order: 1; justify-self: start; }
+
+    .projet__video { transform: none; }
+}

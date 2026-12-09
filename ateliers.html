@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animation d'ateliers — Candice Astruc</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@200;300;400&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="ateliers.css">
+</head>
+<body>
+
+    <header class="haut">
+        <a class="retour" href="index.html#projets">← Retour à la boîte</a>
+        <p class="nom">Candice Astruc</p>
+    </header>
+
+    <main class="ateliers">
+
+        <!-- Petite annotation écrite à la main, en haut à gauche -->
+        <img class="annotation" src="sources/vignette-encre.png" alt="Clique sur une vignette !">
+
+        <!-- ===== Introduction ===== -->
+        <section class="intro">
+            <p class="intro__surtitre">Animation d'ateliers</p>
+            <h1 class="intro__titre">
+                <img src="sources/retraites-encre.png" alt="Retraites ResetClub">
+            </h1>
+            <p class="intro__texte">À côté de mes créations digitales, la communication passait aussi par l'animation d'ateliers lors des retraites ResetClub auxquelles j'ai participé pendant mon alternance.</p>
+        </section>
+
+        <!-- ===== Les 3 dossiers =====
+             data-atelier = nom du dossier dans sources/ateliers/
+             (la liste des photos et vidéos est dans ateliers.js) -->
+        <section class="dossiers">
+
+            <button class="dossier dossier--1" data-atelier="journaling" style="--rot: -4deg">
+                <img class="dossier__photo" src="sources/ateliers/journaling/01.jpg" alt="Atelier journaling">
+                <span class="dossier__face">
+                    <span class="dossier__onglet">Premier soir</span>
+                    <span class="dossier__titre">Atelier journaling</span>
+                    <span class="dossier__texte">Le premier soir de chaque séjour, nous faisons connaissance autour d'un atelier journaling. Chaque participante prend un moment avec elle et son carnet pour répondre à des questions introspectives. J'adore partager cette passion que j'ai pour les journaux.</span>
+                </span>
+            </button>
+
+            <button class="dossier dossier--2" data-atelier="lettre" style="--rot: 3deg">
+                <img class="dossier__photo" src="sources/ateliers/lettre/01.jpg" alt="Lettre à la moi du futur">
+                <span class="dossier__face">
+                    <span class="dossier__onglet">Dernier soir</span>
+                    <span class="dossier__titre">Lettre à la moi du futur</span>
+                    <span class="dossier__texte">Le dernier soir, chaque participante s'écrit une lettre que l'agence lui enverra un an plus tard.</span>
+                </span>
+            </button>
+
+            <button class="dossier dossier--3" data-atelier="vision-board" style="--rot: -2deg">
+                <img class="dossier__photo" src="sources/ateliers/vision-board/02.jpg" alt="Vision board">
+                <span class="dossier__face">
+                    <span class="dossier__onglet">Jour de l'an</span>
+                    <span class="dossier__titre">Vision board</span>
+                    <span class="dossier__texte">Lors des retraites du jour de l'an, nous organisons un atelier créatif pour se projeter dans l'année à venir. Des magazines, images et papiers sont à disposition.</span>
+                </span>
+            </button>
+
+        </section>
+
+    </main>
+
+    <!-- ===== Pop-up : le carrousel de l'atelier ===== -->
+    <div class="popup" id="popup" aria-hidden="true">
+        <button class="popup__fermer" id="fermer" aria-label="Fermer">×</button>
+        <p class="popup__titre" id="popup-titre"></p>
+
+        <div class="popup__contenu">
+            <button class="popup__fleche" id="slide-prec" aria-label="Précédent">
+                <img src="sources/fleche-gauche.png" alt="">
+            </button>
+            <div class="popup__media" id="media"></div>
+            <button class="popup__fleche" id="slide-suiv" aria-label="Suivant">
+                <img src="sources/fleche-droite.png" alt="">
+            </button>
+        </div>
+
+        <div class="popup__points" id="points"></div>
+    </div>
+
+    <script src="ateliers.js"></script>
+</body>
+</html>

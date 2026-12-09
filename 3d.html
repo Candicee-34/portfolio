@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D — Candice Astruc</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@200;300;400&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="3d.css">
+
+    <!-- Bibliothèque qui affiche les modèles 3D et permet de les tourner à la souris -->
+    <script type="module" src="sources/3d/model-viewer.min.js"></script>
+</head>
+<body>
+
+    <header class="haut">
+        <a class="retour" href="index.html#projets">← Retour à la boîte</a>
+        <p class="nom">Candice Astruc</p>
+    </header>
+
+    <main>
+
+        <!-- ===== Modèle 1 : le canapé (3D à gauche, texte à droite) ===== -->
+        <section class="modele">
+            <model-viewer class="modele__3d"
+                src="sources/3d/canape.glb"
+                alt="Canapé modélisé en 3D"
+                camera-controls
+                disable-zoom
+                auto-rotate
+                auto-rotate-delay="0"
+                rotation-per-second="18deg"
+                interaction-prompt="none"
+                shadow-intensity="0.8"
+                shadow-softness="0.9"
+                environment-image="neutral"
+                camera-orbit="35deg 70deg auto">
+            </model-viewer>
+
+            <div class="modele__texte">
+                <p class="modele__surtitre">3D · 3ds Max</p>
+                <h1 class="modele__titre"><img src="sources/3d/canape-encre.png" alt="Canapé"></h1>
+                <p>Un canapé d'angle en cuir noir et ses coussins, modélisé pour le cours de 3D.</p>
+                <p></p>
+                <p class="modele__aide">glisse pour tourner</p>
+            </div>
+        </section>
+
+        <!-- ===== Modèle 2 : l'église (texte à gauche, 3D à droite) ===== -->
+        <section class="modele modele--inverse">
+            <model-viewer class="modele__3d"
+                src="sources/3d/eglise.glb"
+                alt="Église modélisée en 3D"
+                camera-controls
+                disable-zoom
+                auto-rotate
+                auto-rotate-delay="0"
+                rotation-per-second="18deg"
+                interaction-prompt="none"
+                shadow-intensity="0.8"
+                shadow-softness="0.9"
+                environment-image="neutral"
+                exposure="0.95"
+                camera-orbit="-35deg 72deg auto">
+            </model-viewer>
+
+            <div class="modele__texte">
+                <p class="modele__surtitre">3D · 3ds Max</p>
+                <h2 class="modele__titre"><img src="sources/3d/eglise-encre.png" alt="Église"></h2>
+                <p>Une petite église avec son clocher..</p>
+                <p></p>
+                <p class="modele__aide">glisse pour tourner</p>
+            </div>
+        </section>
+
+    </main>
+
+</body>
+</html>

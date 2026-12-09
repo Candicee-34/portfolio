@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carnet de bord — Candice Astruc</title>
+
+    <!-- Police fine et condensée pour les petites infos -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@200;300&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="apropos.css">
+    <link rel="stylesheet" href="contact.css">
+</head>
+<body>
+
+    <main class="couverture">
+
+        <!-- Ton nom en haut à gauche -->
+        <p class="nom">Candice Astruc</p>
+
+        <!-- Header en haut à droite : menu + ligne dessinée -->
+        <header class="entete">
+            <nav class="menu">
+                <a href="#projets">Projets</a>
+                <span class="point">·</span>
+                <a href="#a-propos">À propos</a>
+                <span class="point">·</span>
+                <a href="#contact">Contact</a>
+                <span class="point">·</span>
+                <a href="sources/cv-candice-astruc.pdf" download>CV ↓</a>
+            </nav>
+
+            <svg class="ligne-main" viewBox="0 0 1000 20" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M0,9 C80,9 140,7 220,6 S380,9 470,9 S600,8 680,6 S760,5 820,6 S880,11 930,12 S980,12 1000,12"/>
+            </svg>
+        </header>
+
+        <div class="scene">
+            <img class="timbre" src="sources/pics.png" alt="Portrait de Candice Astruc en timbre">
+
+            <!-- Titre écrit à la main -->
+            <h1 class="titre">
+                <img class="mot mot--carnet" src="sources/carnet-blanc.png" alt="Carnet">
+                <img class="mot mot--de" src="sources/de-blanc.png" alt="de">
+                <img class="mot mot--bord" src="sources/bord-blanc.png" alt="bord">
+            </h1>
+        </div>
+
+        <!-- Infos en bas -->
+        <div class="infos infos--bas">
+            <p>BUT MMI · Parcours création numérique</p>
+            <p>Portfolio</p>
+            <p>2026/2027</p>
+        </div>
+
+    </main>
+
+    <!-- ===== Partie Projets ===== -->
+    <section class="projets" id="projets">
+
+        <div class="projets__haut">
+            <p class="projets__consigne"></p>
+        </div>
+
+        <div class="zone">
+            <!-- Titre et phrase écrits à la main -->
+            <h2 class="ecrit ecrit--projets">
+                <img src="sources/projets-encre.png" alt="Projets" draggable="false">
+            </h2>
+            <p class="ecrit ecrit--deplacer">
+                <img src="sources/deplacer-encre.png" alt="Tu peux déplacer les objets" draggable="false">
+            </p>
+            <p class="ecrit ecrit--phrase">
+                <img src="sources/phrase-encre.png" alt="Clique dessus pour les découvrir" draggable="false">
+            </p>
+
+            <!-- La boîte, fixe au centre -->
+            <img class="boite" src="sources/boite.png" alt="" draggable="false">
+
+            <!-- Les objets : chacun mène à la page de son domaine -->
+            <a class="objet objet--infographie" href="infographie.html">
+                <img src="sources/Infographie.png" alt="Pastels à l'huile" draggable="false">
+                <span class="objet__nom">Infographie</span>
+            </a>
+
+            <a class="objet objet--communication" href="communication.html">
+                <img src="sources/Communication.png" alt="Enveloppe tamponnée" draggable="false">
+                <span class="objet__nom">Communication</span>
+            </a>
+
+            <a class="objet objet--montage" href="montage.html">
+                <img src="sources/Montage.png" alt="Cassette" draggable="false">
+                <span class="objet__nom">Montage vidéo</span>
+            </a>
+
+            <a class="objet objet--3d" href="3d.html">
+                <img src="sources/3D.png" alt="Grue en origami" draggable="false">
+                <span class="objet__nom">3D</span>
+            </a>
+
+            <a class="objet objet--web" href="web.html">
+                <img src="sources/Web.png" alt="Touche Ctrl" draggable="false">
+                <span class="objet__nom">Web</span>
+            </a>
+
+            <a class="objet objet--ateliers" href="ateliers.html">
+                <img src="sources/Ateliers.png" alt="Ciseaux" draggable="false">
+                <span class="objet__nom">Animation d'ateliers</span>
+            </a>
+
+            <a class="objet objet--perso" href="perso.html">
+                <img src="sources/Creaperso.png" alt="Carnet et écouteurs" draggable="false">
+                <span class="objet__nom">Productions personnelles</span>
+            </a>
+        </div>
+
+    </section>
+
+    <!-- ===== Partie À propos ===== -->
+    <section class="apropos" id="a-propos">
+
+        <!-- Le carnet fermé, avec ma photo scotchée sur la couverture -->
+        <div class="apropos__carnet">
+            <img class="apropos__couverture" src="sources/apropos/carnet-noir.png" alt="" draggable="false">
+            <div class="apropos__photo">
+                <img src="sources/apropos/portrait.jpg" alt="Portrait de Candice Astruc" draggable="false">
+                <img class="apropos__scotch" src="sources/apropos/scotch.png" alt="" draggable="false">
+            </div>
+        </div>
+
+        <!-- Le texte de présentation (à compléter) -->
+        <div class="apropos__texte">
+            <p class="apropos__surtitre">À propos</p>
+            <h2 class="apropos__titre"><img src="sources/apropos/qui-suis-je-encre.png" alt="Qui suis-je ?"></h2>
+            <p>Ce carnet de bord rassemble les projets que j'ai réalisés pendant mes trois années de BUT MMI et mon échange universitaire au Québec. Mon alternance en création digitale m'a appris à créer pour de vrais projets, pour de vraies personnes. Aujourd'hui, je souhaite poursuivre en master afin d'approfondir mes connaissances en art et de nourrir ma pratique créative.</p>
+        </div>
+
+    </section>
+
+    <!-- ===== Partie Contact (footer) ===== -->
+    <footer class="contact" id="contact">
+
+        <div class="contact__bloc">
+            <!-- Mot écrit à la main -->
+            <h2><img class="contact__mot" src="sources/contact-encre.png" alt="Merci beaucoup"></h2>
+
+            <!-- Ligne tracée à la main -->
+            <svg class="contact__ligne" viewBox="0 0 1000 20" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M0,11 C90,10 170,8 260,8 S420,12 520,11 S650,7 740,7 S860,10 920,12 S975,11 1000,10"/>
+            </svg>
+
+            <p class="contact__phrase">Une question, un projet, une envie d'échanger ?<br>Écris-moi, je te répondrai avec plaisir.</p>
+
+            <!-- Mes infos -->
+            <ul class="contact__infos">
+                <li>
+                    <span class="contact__label">Téléphone</span>
+                    <a href="tel:+33685611912">06 85 61 19 12</a>
+                </li>
+                <li>
+                    <span class="contact__label">Mail</span>
+                    <a href="mailto:candice.astruc@gmail.com">candice.astruc@gmail.com</a>
+                </li>
+                <li>
+                    <span class="contact__label">Réseau</span>
+                    <a href="https://www.linkedin.com/in/candice-astruc-8416a4341" target="_blank" rel="noopener">LinkedIn ↗</a>
+                </li>
+                <li>
+                    <span class="contact__label">CV</span>
+                    <a href="sources/cv-candice-astruc.pdf" download>Télécharger ↓</a>
+                </li>
+            </ul>
+        </div>
+
+        <p class="contact__bas">© 2026 Candice Astruc · Portfolio fait main</p>
+
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

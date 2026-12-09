@@ -1,0 +1,115 @@
+/* ===== Réglages de base ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #fff;
+    color: #8e4f5a;
+    font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+    font-weight: 300;
+}
+
+/* ===== Haut de page ===== */
+.haut {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    padding: 2rem 2.5rem 0;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    font-size: clamp(0.8rem, 1.05vw, 1rem);
+}
+
+.retour { color: inherit; text-decoration: none; transition: opacity 0.2s; }
+.retour:hover { opacity: 0.6; }
+
+/* ===== Une section = un modèle, sur toute la hauteur de l'écran ===== */
+.modele {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;      /* 3D à gauche, texte à droite */
+    align-items: center;
+    gap: 4vw;
+    padding: 5rem 8vw 3rem 5vw;
+}
+
+/* La 2e section est inversée : texte à gauche, 3D à droite */
+.modele--inverse {
+    grid-template-columns: 1fr 1.3fr;
+    padding: 5rem 5vw 3rem 8vw;
+}
+
+.modele--inverse .modele__3d { order: 2; }
+.modele--inverse .modele__texte { order: 1; justify-self: end; }
+
+/* ---- La zone 3D ---- */
+.modele__3d {
+    width: 100%;
+    height: min(72vh, 640px);
+    background: transparent;
+    --poster-color: transparent;
+    cursor: grab;
+}
+
+.modele__3d:active { cursor: grabbing; }
+
+/* ---- Le texte ---- */
+.modele__texte {
+    max-width: 420px;
+    font-size: clamp(1rem, 1.25vw, 1.2rem);
+    line-height: 1.5;
+}
+
+.modele__texte p + p { margin-top: 1rem; }
+
+.modele__surtitre,
+.modele__aide {
+    text-transform: uppercase;
+    font-size: 0.8rem !important;
+    letter-spacing: 0.04em;
+    color: #b9a3a7;
+}
+
+.modele__titre {
+    font-weight: 200;
+    font-size: clamp(2.2rem, 3.4vw, 3.4rem);
+    text-transform: uppercase;
+    margin: 0.3rem 0 1.4rem;
+}
+
+/* les titres écrits à la main */
+.modele__titre img {
+    display: block;
+    height: clamp(80px, 8vw, 125px);   /* même hauteur pour les deux mots */
+    width: auto;
+    transform: rotate(-3deg);
+}
+
+.modele__aide { margin-top: 1.8rem !important; }
+
+/* ===== Sur téléphone : la 3D au-dessus, le texte en dessous ===== */
+@media (max-width: 800px) {
+    .haut { padding: 1.5rem 1rem 0; font-size: 0.75rem; }
+
+    .modele,
+    .modele--inverse {
+        grid-template-columns: 1fr;
+        min-height: auto;
+        padding: 5rem 1.2rem 2rem;
+        gap: 1rem;
+    }
+
+    .modele--inverse .modele__3d { order: 0; }
+    .modele--inverse .modele__texte { order: 1; justify-self: start; }
+
+    .modele__3d { height: 52vh; }
+    .modele__aide { display: none; }
+}
+
+/* On cache la barre de chargement grise de la 3D */
+.modele__3d::part(default-progress-bar) { display: none; }
